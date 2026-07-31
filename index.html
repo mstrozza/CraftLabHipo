@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sigue el capital pendiente, tus próximas cuotas y el progreso real de tu hipoteca.">
+  <meta property="og:title" content="Mi Hipoteca">
+  <meta property="og:description" content="Tu préstamo, siempre bajo control">
+  <meta property="og:image" content="public/og.png">
+  <title>Mi Hipoteca · Tu préstamo bajo control</title>
+  <link rel="stylesheet" href="styles.css?v=7.2">
+  <script src="mortgage-core.js?v=1.0" defer></script>
+  <script src="script.js?v=7.2" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html" aria-label="Ir al resumen de Mi Hipoteca">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/ui-icons/inicio.png?v=2" alt=""></span>
+        <span><strong>CraftLab</strong><small>Mi Hipoteca</small></span>
+      </a>
+
+      <nav aria-label="Secciones principales">
+        <button class="active" data-section="resumen"><span aria-hidden="true"><img src="assets/ui-icons/resumen.png?v=2" alt=""></span>Resumen</button>
+        <button data-section="detalles"><span aria-hidden="true"><img src="assets/ui-icons/contrato.png?v=2" alt=""></span>Detalles</button>
+        <button data-section="amortizacion"><span aria-hidden="true"><img src="assets/ui-icons/amortizacion.png?v=2" alt=""></span>Amortización</button>
+        <button data-section="gastos"><span aria-hidden="true"><img src="assets/ui-icons/gastos.png?v=2" alt=""></span>Gastos e impuestos</button>
+        <button type="button" id="sidebar-simulator" data-section="simulador" aria-controls="simulador"><span aria-hidden="true"><img src="assets/ui-icons/simulador.png?v=3" alt=""></span>Simulador</button>
+        <button data-section="documentos"><span aria-hidden="true"><img src="assets/ui-icons/documentos.png?v=2" alt=""></span>Documentos</button>
+        <button data-section="configuracion"><span aria-hidden="true"><img src="assets/ui-icons/configuracion.png?v=2" alt=""></span>Configuración</button>
+      </nav>
+
+      <div class="home-card" aria-hidden="true">
+        <div class="home-illustration"><i class="lamp"></i><i class="chair"></i><i class="plant"></i></div>
+        <strong>Tu hogar,<br>tu tranquilidad</strong>
+        <span>Todo bajo control.</span>
+      </div>
+
+      <details class="theme-choice">
+        <summary aria-label="Mostrar temas disponibles">
+          <span id="sidebar-theme-icon" aria-hidden="true">☀</span>
+          <span>Tema<small id="sidebar-theme-label">Claro</small></span>
+          <span class="theme-chevron" aria-hidden="true">⌄</span>
+        </summary>
+        <div class="theme-options" aria-label="Temas disponibles">
+          <button class="active" type="button" data-theme-choice="light" aria-pressed="true"><span aria-hidden="true">☀</span> Claro</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false"><span aria-hidden="true">☾</span> Oscuro</button>
+        </div>
+      </details>
+      <div class="sidebar-foot"><span>CraftLab v1.0.0</span><span aria-hidden="true">♡</span></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" aria-label="Abrir menú">☰</button>
+        <div>
+          <p class="eyebrow">TU HOGAR, EN CALMA</p>
+          <h1>Mi Hipoteca</h1>
+          <p>Panel de seguimiento · Hola, <span data-bind="name">Maker</span></p>
+        </div>
+        <div class="header-actions">
+          <label class="date-picker">
+            <span>Fecha de consulta</span>
+            <input id="today-input" type="date" aria-label="Fecha de seguimiento">
+          </label>
+          <button class="header-edit open-editor">Editar préstamo</button>
+          <button class="avatar" id="avatar-button" aria-label="Editar datos">M</button>
+        </div>
+      </header>
+
+      <section class="page view active-page" id="resumen" aria-labelledby="resumen-title">
+        <div class="section-heading">
+          <div><p class="eyebrow">RESUMEN</p><h2 id="resumen-title">Tu hipoteca, de un vistazo</h2></div>
+          <button class="secondary-button open-editor">✎ Editar préstamo</button>
+        </div>
+
+        <div class="kpi-grid">
+          <article class="card kpi">
+            <span class="icon" aria-hidden="true"><img src="assets/ui-icons/capital.png?v=2" alt=""></span><span>Capital pendiente</span>
+            <strong data-bind="pendingMoney"></strong>
+            <small class="capital-status"><span>de <span data-bind="principalMoney"></span></span><em><span data-bind="completion"></span>% completado</em></small>
+          </article>
+          <article class="card kpi">
+            <span class="icon tone-amber" aria-hidden="true"><img src="assets/ui-icons/cuota.png?v=2" alt=""></span><span>Próxima cuota</span>
+            <strong data-bind="monthlyTotalMoney2"></strong><small><span data-bind="nextDateLong"></span> <b data-bind="paymentRateLabel">Fija</b></small>
+          </article>
+          <article class="card kpi">
+            <span class="icon tone-violet" aria-hidden="true"><img src="assets/ui-icons/intereses.png?v=2" alt=""></span><span>Tipo de interés</span>
+            <strong><span data-bind="tin"></span>% <sup>TIN</sup></strong><small data-bind="rateDetail"></small>
+          </article>
+          <article class="card kpi">
+            <span class="icon tone-blue" aria-hidden="true"><img src="assets/ui-icons/plazo.png?v=2" alt=""></span><span>Plazo restante</span>
+            <strong class="compact" data-bind="remainingText"></strong><small>Finaliza en <span data-bind="endYear"></span></small>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="card mortgage-summary">
+            <div class="card-title">
+              <div class="summary-heading">
+                <span class="summary-heading-icon" aria-hidden="true"><img src="assets/ui-icons/resumen.png?v=2" alt=""></span>
+                <div><p class="eyebrow">ESTADO ACTUAL</p><h3>Resumen de tu hipoteca</h3></div>
+              </div>
+              <button data-go="amortizacion">Ver plan completo →</button>
+            </div>
+            <div class="summary-body">
+              <div class="summary-visual">
+                <div class="donut-wrap">
+                  <canvas id="donut" width="260" height="260" aria-label="Distribución del total pagado, capital pendiente e intereses futuros"></canvas>
+                  <div class="donut-center">
+                    <strong data-bind="pendingTotalMoney"></strong>
+                    <i><span data-bind="remainingCostPercent"></span>% restante</i>
+                  </div>
+                </div>
+                <div class="legend">
+                  <div><span><i class="dot green"></i> Total pagado</span><strong data-bind="paidTotalMoney"></strong></div>
+                  <div><span><i class="dot amber"></i> Capital pendiente</span><strong data-bind="pendingMoney"></strong></div>
+                  <div><span><i class="dot violet"></i> Intereses futuros</span><strong data-bind="futureInterestMoney"></strong></div>
+                </div>
+              </div>
+              <div class="summary-data">
+                <div class="summary-highlights">
+                  <div class="summary-highlight paid">
+                    <span class="summary-metric-icon" aria-hidden="true"><img src="assets/ui-icons/euribor.png?v=2" alt=""></span>
+                    <p>
+                      <span>Total pagado</span>
+                      <strong data-bind="paidTotalMoney"></strong>
+                      <span class="summary-highlight-breakdown"><span data-bind="paidMoney"></span> de capital + <span data-bind="interestPaidMoney"></span> de intereses</span>
+                      <small><span data-bind="paidCostPercent"></span>% del préstamo</small>
+                    </p>
+                  </div>
+                  <div class="summary-highlight pending">
+                    <span class="summary-metric-icon" aria-hidden="true"><img src="assets/ui-icons/pendiente.png?v=2" alt=""></span>
+                    <p>
+                      <span>Total pendiente</span>
+                      <strong data-bind="pendingTotalMoney"></strong>
+                      <span class="summary-highlight-breakdown"><span data-bind="pendingMoney"></span> de capital + <span data-bind="futureInterestMoney"></span> de intereses</span>
+                      <small><span data-bind="remainingCostPercent"></span>% del préstamo</small>
+                    </p>
+                  </div>
+                </div>
+                <dl class="summary-list">
+                  <div><dt><span class="row-icon"><img src="assets/ui-icons/capital.png?v=2" alt=""></span>Precio del inmueble</dt><dd data-bind="principalMoney"></dd></div>
+                  <div><dt><span class="row-icon amber"><img src="assets/ui-icons/pendiente.png?v=2" alt=""></span>Capital pendiente</dt><dd data-bind="pendingMoney"></dd></div>
+                  <div><dt><span class="row-icon"><img src="assets/ui-icons/intereses.png?v=2" alt=""></span>Intereses pagados</dt><dd data-bind="interestPaidMoney"></dd></div>
+                  <div><dt><span class="row-icon amber"><img src="assets/ui-icons/plazo.png?v=2" alt=""></span>Intereses pendientes</dt><dd data-bind="futureInterestMoney"></dd></div>
+                  <div class="total"><dt><span class="row-icon"><img src="assets/ui-icons/contrato.png?v=2" alt=""></span>Total del préstamo</dt><dd data-bind="totalLoanMoney"></dd></div>
+                </dl>
+              </div>
+            </div>
+            <div class="encouragement">
+              <span>✓</span>
+              <p><strong>¡Vas por buen camino!</strong> Ya has pagado el <span data-bind="paidCostPercent"></span>% del coste total de tu hipoteca.</p>
+              <div class="next-milestone"><i aria-hidden="true">◎</i><p><span>Próximo hito</span><strong><span data-bind="nextMilestoneMoney"></span> pagados</strong></p></div>
+            </div>
+          </article>
+
+          <div class="right-dashboard-stack">
+            <div class="right-top-cards">
+            <article class="card next-payment">
+              <div class="card-title">
+                <div><p class="eyebrow">PRÓXIMO PAGO</p><h3>Tu próxima cuota</h3></div>
+              </div>
+              <div class="payment-body">
+                <div class="calendar"><b data-bind="nextMonth"></b><strong data-bind="nextDay"></strong><span data-bind="nextYear"></span></div>
+                <div class="payment-copy">
+                  <strong data-bind="monthlyTotalMoney2"></strong>
+                  <span>Cuota mensual</span>
+                  <small>Incluye <span data-bind="insuranceMoney"></span> en seguros</small>
+                  <button class="text-button" data-go="detalles">Ver detalle <span aria-hidden="true">›</span></button>
+                </div>
+                <div class="payment-timing">
+                  <span>Próximo cargo</span>
+                  <div class="payment-progress" aria-label="Progreso hasta la próxima cuota"><i id="next-payment-progress"></i></div>
+                  <small>Quedan <span data-bind="daysToNext"></span> días</small>
+                </div>
+                <div class="coffee-art" aria-hidden="true"><i class="books"></i><i class="cup"></i><i class="sprig"></i><b>⌁</b></div>
+              </div>
+            </article>
+            <article class="card quick-actions">
+              <div class="card-title"><h3>Acciones rápidas</h3></div>
+              <div>
+                <button data-go="amortizacion"><span class="icon"><img src="assets/ui-icons/simulador.png?v=2" alt=""></span><span class="quick-action-copy"><strong>Simular</strong><small>Amortización</small></span></button>
+                <button data-go="gastos"><span class="icon tone-amber"><img src="assets/ui-icons/gastos.png?v=2" alt=""></span><span class="quick-action-copy"><strong>Consultar</strong><small>Gastos e impuestos</small></span></button>
+                <button data-go="documentos"><span class="icon tone-blue"><img src="assets/ui-icons/documentos.png?v=2" alt=""></span><span class="quick-action-copy"><strong>Abrir</strong><small>Mis documentos</small></span></button>
+                <button data-go="configuracion"><span class="icon tone-violet"><img src="assets/ui-icons/configuracion.png?v=2" alt=""></span><span class="quick-action-copy"><strong>Ajustar</strong><small>Configuración</small></span></button>
+              </div>
+            </article>
+            </div>
+
+            <article class="card evolution">
+              <div class="card-title">
+                <div><p class="eyebrow">PROYECCIÓN</p><h3>Evolución del capital pendiente</h3></div>
+              </div>
+              <div class="evolution-body">
+                <div class="chart-scroll"><canvas id="balance-chart" aria-label="Evolución del capital pendiente"></canvas></div>
+                <div class="recommendation">
+                  <span class="icon tone-amber"><img src="assets/ui-icons/amortizacion.png?v=2" alt=""></span><p>Si amortizas</p>
+                  <label><input class="extra-input" type="number" min="0" step="25" value="100"><span>€ / mes</span></label>
+                  <p>podrías ahorrar</p><strong data-bind="savingMoney"></strong>
+                  <span>y terminar <span data-bind="savingTime"></span> antes.</span>
+                  <button data-go="amortizacion">Simular ahora →</button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="side-stack tip-stack">
+            <article class="card tip-card">
+              <div class="tip-art" aria-hidden="true"><i></i><i></i><b>•••</b></div>
+              <div><p class="eyebrow">CONSEJO DEL DÍA</p><h3>Pequeños gestos, gran ahorro</h3><p>Una amortización extra, aunque sea pequeña, reduce los intereses futuros desde el primer mes.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="page view" id="amortizacion">
+        <div class="section-heading">
+          <div><p class="eyebrow">PLAN COMPLETO</p><h2>Amortización</h2><p>El detalle de cada cuota desde el inicio hasta el último pago.</p></div>
+        </div>
+        <section class="print-only print-report" aria-label="Informe de simulación de amortización">
+          <header class="print-report-header">
+            <p>CraftLab · Mi Hipoteca</p>
+            <h1>Simulación de amortización</h1>
+            <span>Fecha de consulta: <strong data-bind="todayText"></strong></span>
+          </header>
+          <div class="print-summary-grid">
+            <div><span>Precio del inmueble</span><strong data-bind="priceMoney"></strong></div>
+            <div><span>Capital pendiente</span><strong data-bind="pendingMoney"></strong></div>
+            <div><span>Cuota mensual</span><strong data-bind="monthlyMoney2"></strong></div>
+            <div><span>TIN</span><strong><span data-bind="tin"></span>%</strong></div>
+            <div><span>Plazo restante</span><strong data-bind="remainingText"></strong></div>
+            <div><span>Total del plan</span><strong><span data-bind="totalMonths"></span> cuotas</strong></div>
+          </div>
+          <div class="print-simulation-summary">
+            <h2>Resultado de la simulación</h2>
+            <p>Con una aportación extra mensual de <strong data-bind="extraMoney"></strong>, podrías ahorrar <strong data-bind="savingMoney"></strong> en intereses y adelantar la finalización del préstamo <strong data-bind="savingTime"></strong>.</p>
+            <p>Estimación orientativa manteniendo la cuota actual y un TIN del <span data-bind="tin"></span>%.</p>
+          </div>
+          <div class="print-plan-heading"><h2>Plan de pagos completo</h2><span><span data-bind="totalMonths"></span> cuotas</span></div>
+          <table class="print-schedule-table">
+            <thead><tr><th>Cuota</th><th>Fecha</th><th>Pago</th><th>Intereses</th><th>Capital</th><th>Pendiente</th></tr></thead>
+            <tbody id="print-schedule-body"></tbody>
+          </table>
+        </section>
+        <div class="amortization-layout">
+          <div class="amortization-simulator-column">
+            <article class="card simulator-card">
+              <div class="simulator-copy">
+                <h3>¿Cuánto quieres amortizar?</h3>
+                <p>Ajusta la aportación mensual y comprueba cuánto interés puedes ahorrar y cuánto adelantas el final del préstamo.</p>
+                <label><span>Aportación extra mensual</span><div><input id="extra-range" type="range" min="0" max="1000" step="25" value="100"><input class="extra-input" type="number" min="0" value="100"><b>€</b></div></label>
+              </div>
+              <div class="simulator-results">
+                <p>Impacto estimado con <span data-bind="extraMoney"></span> extra al mes</p>
+                <div><span>Intereses que puedes ahorrar</span><strong data-bind="savingMoney"></strong></div>
+                <div><span>Tiempo que adelantas</span><strong data-bind="savingTime"></strong></div>
+                <small>Estimación orientativa manteniendo la cuota actual y un TIN del <span data-bind="tin"></span>%.</small>
+              </div>
+            </article>
+            <article class="card amortization-evolution">
+              <div class="card-title">
+                <div><p class="eyebrow">PROYECCIÓN</p><h3>Evolución del capital pendiente</h3></div>
+              </div>
+              <div class="chart-scroll"><canvas id="amortization-balance-chart" aria-label="Evolución del capital pendiente con la amortización simulada"></canvas></div>
+            </article>
+          </div>
+          <article class="card table-card">
+            <div class="table-tools">
+              <div class="payment-plan-heading"><div><strong>Plan de pagos</strong><span>Cuota base: <span data-bind="monthlyMoney2"></span></span></div><span class="payment-count"><span data-bind="totalMonths"></span> cuotas</span></div>
+              <div class="schedule-actions">
+                <label class="schedule-year-control" for="schedule-year"><span>Mostrar periodo del plan</span><select id="schedule-year" aria-label="Año del plan de pagos"></select></label>
+                <button class="print-button"><img class="pdf-icon-light" src="assets/ui-icons/pdf-red.svg?v=2" alt=""><img class="pdf-icon-dark" src="assets/ui-icons/pdf-red-dark.svg?v=1" alt="">Imprimir / PDF</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Cuota</th><th>Fecha</th><th>Pago</th><th>Intereses</th><th>Capital</th><th>Pendiente</th></tr></thead>
+                <tbody id="schedule-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page view" id="gastos">
+        <div class="section-heading">
+          <div><p class="eyebrow">COMPRA DE VIVIENDA</p><h2>Gastos e impuestos</h2><p>Una estimación clara de lo que necesitas además de la entrada.</p></div>
+          <button class="secondary-button open-editor">Editar precio</button>
+        </div>
+        <div class="cost-kpis">
+          <article class="card"><span>Entrada</span><strong data-bind="entryMoney"></strong><small><span data-bind="entryPercent"></span>% del precio</small></article>
+          <article class="card"><span>ITP estimado</span><strong data-bind="itpMoney"></strong><small><span data-bind="itpRate"></span>% en <span data-bind="region"></span></small></article>
+          <article class="card"><span>Otros gastos</span><strong data-bind="otherCostsMoney"></strong><small>Notaría, registro y tasación</small></article>
+          <article class="card total-cost"><span>Ahorro recomendado</span><strong data-bind="recommendedMoney"></strong><small>Total orientativo</small></article>
+        </div>
+        <div class="cost-grid">
+          <article class="card regions-card">
+            <div class="card-title"><div><p class="eyebrow">ITP POR COMUNIDAD</p><h3>¿Dónde está tu vivienda?</h3></div><span class="soft-pill"><span data-bind="region"></span> · <span data-bind="itpRate"></span>%</span></div>
+            <p>Selecciona una comunidad para actualizar el cálculo orientativo.</p>
+            <div class="region-tiles" id="region-tiles"></div>
+          </article>
+          <article class="card breakdown-card">
+            <p class="eyebrow">DESGLOSE ORIENTATIVO</p><h3>Costes de la operación</h3>
+            <dl>
+              <div><dt>Precio de la vivienda</dt><dd data-bind="priceMoney"></dd></div>
+              <div><dt>Entrada (<span data-bind="entryPercent"></span>%)</dt><dd data-bind="entryMoney"></dd></div>
+              <div><dt>ITP (<span data-bind="itpRate"></span>%)</dt><dd data-bind="itpMoney"></dd></div>
+              <div><dt>Notaría y registro</dt><dd data-bind="notaryMoney"></dd></div>
+              <div><dt>Gestoría</dt><dd data-bind="agencyMoney"></dd></div>
+              <div><dt>Tasación y varios</dt><dd data-bind="appraisalMoney"></dd></div>
+              <div class="total"><dt>Total necesario estimado</dt><dd data-bind="recommendedMoney"></dd></div>
+            </dl>
+            <p class="legal-note">Estimación informativa. Los tipos reducidos y bonificaciones dependen de tu situación personal.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="page view simulator-page" id="simulador" aria-labelledby="simulator-title">
+        <div class="section-heading simulator-heading">
+          <div>
+            <p class="eyebrow">CONFIGURACIÓN DEL PRÉSTAMO</p>
+            <h2 id="simulator-title">Simulador</h2>
+            <p>Configura tu hipoteca y revisa el impacto antes de actualizarla.</p>
+          </div>
+        </div>
+
+        <form id="simulator-loan-form" class="simulator-workspace">
+          <article class="card simulator-config-card">
+            <div class="simulator-card-heading simulator-config-heading">
+              <div class="simulator-config-copy">
+                <div class="simulator-config-meta">
+                  <p class="eyebrow">DATOS EDITABLES</p>
+                </div>
+                <h3>Configurar hipoteca</h3>
+              </div>
+            </div>
+
+            <fieldset class="mortgage-type-fieldset">
+              <legend>Tipo de hipoteca</legend>
+              <div class="mortgage-type-selector">
+                <label><input type="radio" name="mortgageType" value="fixed"><span>Fija</span></label>
+                <label><input type="radio" name="mortgageType" value="mixed"><span>Mixta</span></label>
+                <label><input type="radio" name="mortgageType" value="variable"><span>Variable</span></label>
+              </div>
+            </fieldset>
+
+            <div class="simulator-fields simulator-base-fields">
+              <label class="simulator-field">
+                <span><img src="assets/ui-icons/glyphs/vivienda.png?v=2" alt="">Precio del inmueble</span>
+                <div class="simulator-input"><input name="price" type="number" min="10000" step="1000" required><b>€</b></div>
+              </label>
+              <label class="simulator-field">
+                <span><img src="assets/ui-icons/glyphs/capital.png?v=2" alt="">Capital financiado</span>
+                <div class="simulator-input"><input name="principal" type="number" min="1000" step="1000" required><b>€</b></div>
+              </label>
+              <label class="simulator-field">
+                <span><img src="assets/ui-icons/glyphs/calendario.png?v=5" alt="">Fecha de inicio</span>
+                <div class="simulator-input"><input name="startDate" type="date" required></div>
+              </label>
+              <label class="simulator-field">
+                <span><img src="assets/ui-icons/glyphs/plazo.png?v=2" alt="">Plazo total</span>
+                <div class="simulator-input"><input name="years" type="number" min="1" max="40" required><b>años</b></div>
+              </label>
+            </div>
+
+            <section class="mortgage-phase mortgage-fixed-phase" id="simulator-fixed-phase" aria-labelledby="fixed-phase-title">
+              <h4 id="fixed-phase-title">Tramo fijo</h4>
+              <div class="simulator-fields">
+                <label class="simulator-field">
+                  <span><img src="assets/ui-icons/glyphs/intereses.png?v=2" alt="">TIN fijo</span>
+                  <div class="simulator-input"><input name="fixedTin" type="number" min="0" max="20" step="0.01"><b>%</b></div>
+                </label>
+                <label class="simulator-field mixed-only-field">
+                  <span><img src="assets/ui-icons/glyphs/plazo.png?v=2" alt="">Plazo fijo</span>
+                  <div class="simulator-input"><input name="fixedYears" type="number" min="1" max="39" step="1"><b>años</b></div>
+                </label>
+              </div>
+            </section>
+
+            <section class="mortgage-phase mortgage-variable-phase" id="simulator-variable-phase" aria-labelledby="variable-phase-title">
+              <h4 id="variable-phase-title">Tramo variable</h4>
+              <div class="simulator-fields variable-fields">
+                <label class="simulator-field">
+                  <span><img src="assets/ui-icons/glyphs/plazo.png?v=2" alt="">Plazo variable</span>
+                  <div class="simulator-input simulator-readonly"><input name="variableYears" type="number" readonly><b>años</b></div>
+                </label>
+                <label class="simulator-field">
+                  <span><img src="assets/ui-icons/glyphs/intereses.png?v=2" alt="">Diferencial</span>
+                  <div class="simulator-input"><input name="spread" type="number" min="-5" max="10" step="0.01"><b>%</b></div>
+                </label>
+                <label class="simulator-field review-field">
+                  <span><img src="assets/ui-icons/glyphs/calendario.png?v=5" alt="">Revisión</span>
+                  <div class="simulator-input simulator-select"><select name="reviewMonths"><option value="12">Anual</option><option value="6">Semestral</option></select></div>
+                </label>
+              </div>
+            </section>
+
+            <div class="simulator-fields simulator-support-fields">
+              <label class="simulator-field">
+                <span><img src="assets/ui-icons/glyphs/seguro.png?v=2" alt="">Seguro de hogar</span>
+                <div class="simulator-input"><input name="homeInsurance" type="number" min="0" step="1" required><b>€/mes</b></div>
+              </label>
+              <label class="simulator-field">
+                <span><img src="assets/ui-icons/glyphs/seguro.png?v=2" alt="">Seguro de vida</span>
+                <div class="simulator-input"><input name="lifeInsurance" type="number" min="0" step="1" required><b>€/mes</b></div>
+              </label>
+              <label class="simulator-field region-field">
+                <span><img src="assets/ui-icons/glyphs/ubicacion.png?v=5" alt="">Comunidad autónoma</span>
+                <div class="simulator-input simulator-select"><select name="region" required></select></div>
+              </label>
+            </div>
+
+            <aside class="euribor-panel" id="euribor-panel" aria-live="polite">
+              <div class="euribor-main"><span>Euríbor 12 meses</span><strong id="euribor-value">2,798 %</strong></div>
+              <div class="euribor-source"><span>Referencia: <b id="euribor-reference">junio 2026</b></span><span>Fuente: Banco de España</span></div>
+              <span class="euribor-status" id="euribor-status">Actualizado</span>
+              <button type="button" id="euribor-refresh" aria-label="Actualizar euríbor"><img src="assets/ui-icons/glyphs/actualizar.png?v=2" alt=""></button>
+            </aside>
+
+            <div class="simulator-financing">
+              <div><span>Financiación sobre el precio</span><strong id="simulator-ltv-value">80,0%</strong></div>
+              <div class="simulator-financing-track"><i id="simulator-ltv-bar"></i></div>
+              <small>El capital financiado no puede superar el precio del inmueble.</small>
+            </div>
+
+            <div class="simulator-actions-bar">
+              <div class="simulator-action-buttons">
+                <button type="button" class="simulator-discard" id="simulator-discard">Descartar cambios</button>
+                <button type="button" class="simulator-restore" id="simulator-restore">Restaurar ejemplo</button>
+                <button type="submit" class="simulator-update">Actualizar hipoteca</button>
+              </div>
+              <small class="simulator-actions-note">La actualización se aplicará a todas las secciones.</small>
+            </div>
+          </article>
+
+          <article class="card simulator-preview-card">
+            <div class="simulator-card-heading simulator-preview-heading">
+              <div><p class="eyebrow">RESULTADO EN TIEMPO REAL</p><h3>Vista previa</h3></div>
+            </div>
+
+            <div class="simulator-preview-kpis">
+              <div><span><img src="assets/ui-icons/glyphs/cuota.png?v=2" alt=""><i data-sim-bind="kpiOneLabel">Cuota durante tramo fijo</i></span><strong data-sim-bind="kpiOneValue"></strong><small data-sim-bind="kpiOneDetail"></small></div>
+              <div><span><img src="assets/ui-icons/glyphs/evolucion.png?v=2" alt=""><i data-sim-bind="kpiTwoLabel">Cuota estimada variable</i></span><strong data-sim-bind="kpiTwoValue"></strong><small data-sim-bind="kpiTwoDetail"></small></div>
+              <div><span><img src="assets/ui-icons/glyphs/intereses.png?v=2" alt=""><i data-sim-bind="kpiThreeLabel">TIN variable aplicado</i></span><strong data-sim-bind="kpiThreeValue"></strong><small data-sim-bind="kpiThreeDetail"></small></div>
+              <div><span><img src="assets/ui-icons/glyphs/calendario.png?v=5" alt=""><i>Finaliza en</i></span><strong data-sim-bind="endYear"></strong><small data-sim-bind="termText"></small></div>
+            </div>
+
+            <div class="simulator-chart-panel">
+              <div><span>Evolución estimada</span><small>Capital pendiente durante todo el préstamo</small></div>
+              <canvas id="simulator-preview-chart" aria-label="Vista previa de la evolución estimada del capital pendiente"></canvas>
+              <div class="simulator-chart-legend" id="simulator-chart-legend"><span><i class="fixed"></i>Tramo fijo</span><span><i class="variable"></i>Tramo variable</span></div>
+            </div>
+
+            <div class="simulator-preview-summary">
+              <div><span>Capital financiado</span><strong data-sim-bind="principalMoney"></strong><small data-sim-bind="ltvText"></small></div>
+              <div><span>Intereses estimados</span><strong data-sim-bind="interestMoney"></strong><small>Durante toda la vida del préstamo</small></div>
+            </div>
+
+            <div class="simulator-preview-note" id="simulator-preview-note" aria-live="polite">
+              <img src="assets/ui-icons/glyphs/info.png?v=2" alt=""><span>Estimación realizada con el último euríbor oficial disponible.</span>
+            </div>
+          </article>
+        </form>
+      </section>
+
+      <section class="page view" id="configuracion">
+        <div class="section-heading"><div><p class="eyebrow">TU ESPACIO</p><h2>Configuración</h2><p>Edita tus datos y gestiona el resumen de tu hipoteca.</p></div></div>
+        <div class="settings-grid">
+          <article class="card setting-card"><span class="icon"><img src="assets/ui-icons/vivienda.png?v=2" alt=""></span><div><h3>Datos del préstamo</h3><p>Precio, financiación, plazo, interés, seguros y fecha de inicio.</p></div><button class="open-editor">Editar datos</button></article>
+          <article class="card setting-card"><span class="icon tone-blue"><img src="assets/ui-icons/copiar.png?v=2" alt=""></span><div><h3>Copiar resumen</h3><p>Lleva las cifras principales al portapapeles.</p></div><button id="copy-button">Copiar</button></article>
+          <article class="card setting-card"><span class="icon tone-amber"><img src="assets/ui-icons/exportar.png?v=2" alt=""></span><div><h3>Exportar a PDF</h3><p>Abre la vista de impresión para guardar una copia.</p></div><button class="print-button">Exportar</button></article>
+          <article class="card setting-card danger"><span class="icon tone-violet"><img src="assets/ui-icons/actualizar.png?v=2" alt=""></span><div><h3>Restaurar ejemplo</h3><p>Vuelve a los valores iniciales de la aplicación.</p></div><button id="reset-button">Reiniciar</button></article>
+        </div>
+      </section>
+
+      <section class="page view placeholder-page" id="detalles">
+        <div class="placeholder-art"><i></i><i></i><i></i></div><p class="eyebrow">PRÓXIMAMENTE</p>
+        <h2>Detalle de tus cuotas</h2><p>Estamos preparando una vista para entender cada pago con total claridad.</p>
+        <button data-go="resumen">Volver al resumen</button>
+      </section>
+
+      <section class="page view placeholder-page" id="documentos">
+        <div class="placeholder-art"><i></i><i></i><i></i></div><p class="eyebrow">PRÓXIMAMENTE</p>
+        <h2>Tus documentos, siempre a mano</h2><p>Aquí podrás guardar escrituras, recibos y documentos importantes de tu hipoteca.</p>
+        <button data-go="resumen">Volver al resumen</button>
+      </section>
+    </main>
+  </div>
+
+  <button class="backdrop" id="menu-backdrop" aria-label="Cerrar menú" hidden></button>
+
+  <div class="modal-backdrop" id="loan-modal" hidden>
+    <form class="modal" id="loan-form">
+      <div class="modal-head">
+        <div><p class="eyebrow">DATOS DEL PRÉSTAMO</p><h2>Actualiza tu hipoteca</h2></div>
+        <button type="button" class="close-modal" aria-label="Cerrar">×</button>
+      </div>
+      <div class="form-grid">
+        <label class="full"><span>Tu nombre</span><input name="name" required></label>
+        <label><span>Precio de vivienda</span><div class="input-unit"><input name="price" type="number" min="10000" required><b>€</b></div></label>
+        <label><span>Financiación</span><div class="input-unit"><input name="ltv" type="number" min="1" max="100" required><b>%</b></div></label>
+        <label><span>Plazo</span><div class="input-unit"><input name="years" type="number" min="1" max="40" required><b>años</b></div></label>
+        <label><span>TIN anual</span><div class="input-unit"><input name="tin" type="number" min="0" max="20" step=".01" required><b>%</b></div></label>
+        <label><span>Seguro de hogar / mes</span><div class="input-unit"><input name="homeInsurance" type="number" min="0" required><b>€</b></div></label>
+        <label><span>Seguro de vida / mes</span><div class="input-unit"><input name="lifeInsurance" type="number" min="0" required><b>€</b></div></label>
+        <label class="full"><span>Fecha de inicio del préstamo</span><input name="startDate" type="date" required></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="close-modal">Cancelar</button><button type="submit">Guardar cambios</button></div>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
