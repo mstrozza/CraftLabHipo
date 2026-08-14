@@ -8,57 +8,58 @@
   <meta property="og:description" content="Tu préstamo, siempre bajo control">
   <meta property="og:image" content="public/og.png">
   <title>Mi Hipoteca · Tu préstamo bajo control</title>
-  <link rel="stylesheet" href="styles.css?v=7.2">
+  <link rel="stylesheet" href="styles.css?v=7.9">
   <script src="mortgage-core.js?v=1.0" defer></script>
-  <script src="script.js?v=7.2" defer></script>
+  <script src="script.js?v=7.3" defer></script>
+  <script src="personalization.js?v=2.9" defer></script>
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="index.html" aria-label="Ir al resumen de Mi Hipoteca">
-        <span class="brand-mark" aria-hidden="true"><img src="assets/ui-icons/inicio.png?v=2" alt=""></span>
+        <span class="brand-mark" aria-hidden="true"><img src="assets/ui-icons/inicio.png?v=8" alt=""></span>
         <span><strong>CraftLab</strong><small>Mi Hipoteca</small></span>
       </a>
 
       <nav aria-label="Secciones principales">
-        <button class="active" data-section="resumen"><span aria-hidden="true"><img src="assets/ui-icons/resumen.png?v=2" alt=""></span>Resumen</button>
-        <button data-section="detalles"><span aria-hidden="true"><img src="assets/ui-icons/contrato.png?v=2" alt=""></span>Detalles</button>
-        <button data-section="amortizacion"><span aria-hidden="true"><img src="assets/ui-icons/amortizacion.png?v=2" alt=""></span>Amortización</button>
-        <button data-section="gastos"><span aria-hidden="true"><img src="assets/ui-icons/gastos.png?v=2" alt=""></span>Gastos e impuestos</button>
-        <button type="button" id="sidebar-simulator" data-section="simulador" aria-controls="simulador"><span aria-hidden="true"><img src="assets/ui-icons/simulador.png?v=3" alt=""></span>Simulador</button>
-        <button data-section="documentos"><span aria-hidden="true"><img src="assets/ui-icons/documentos.png?v=2" alt=""></span>Documentos</button>
-        <button data-section="configuracion"><span aria-hidden="true"><img src="assets/ui-icons/configuracion.png?v=2" alt=""></span>Configuración</button>
+        <button type="button" class="active" data-section="resumen"><span aria-hidden="true"><img src="assets/ui-icons/resumen.png?v=8" alt=""></span>Resumen</button>
+        <button type="button" data-section="detalles"><span aria-hidden="true"><img src="assets/ui-icons/contrato.png?v=8" alt=""></span>Detalles</button>
+        <button type="button" data-section="amortizacion"><span aria-hidden="true"><img src="assets/ui-icons/amortizacion.png?v=8" alt=""></span>Amortización</button>
+        <button type="button" data-section="gastos"><span aria-hidden="true"><img src="assets/ui-icons/gastos.png?v=8" alt=""></span>Gastos e impuestos</button>
+        <button type="button" id="sidebar-simulator" data-section="simulador" aria-controls="simulador"><span aria-hidden="true"><img src="assets/ui-icons/simulador.png?v=8" alt=""></span>Simulador</button>
+        <button type="button" data-section="documentos"><span aria-hidden="true"><img src="assets/ui-icons/documentos.png?v=8" alt=""></span>Documentos</button>
+        <button type="button" data-section="configuracion"><span aria-hidden="true"><img src="assets/ui-icons/configuracion.png?v=8" alt=""></span>Configuración</button>
       </nav>
 
-      <div class="home-card" aria-hidden="true">
-        <div class="home-illustration"><i class="lamp"></i><i class="chair"></i><i class="plant"></i></div>
+      <div class="home-card" aria-hidden="true" data-custom-card="sidebar-home" data-card-label="Tu hogar, tu tranquilidad">
+        <div class="home-illustration theme-illustration">
+          <img class="illustration-light" src="assets/ui-images/sidebar-home-light.png?v=1" alt="">
+          <img class="illustration-dark" src="assets/ui-images/sidebar-home-dark.png?v=1" alt="">
+        </div>
         <strong>Tu hogar,<br>tu tranquilidad</strong>
         <span>Todo bajo control.</span>
       </div>
 
-      <details class="theme-choice">
-        <summary aria-label="Mostrar temas disponibles">
-          <span id="sidebar-theme-icon" aria-hidden="true">☀</span>
-          <span>Tema<small id="sidebar-theme-label">Claro</small></span>
-          <span class="theme-chevron" aria-hidden="true">⌄</span>
-        </summary>
-        <div class="theme-options" aria-label="Temas disponibles">
-          <button class="active" type="button" data-theme-choice="light" aria-pressed="true"><span aria-hidden="true">☀</span> Claro</button>
-          <button type="button" data-theme-choice="dark" aria-pressed="false"><span aria-hidden="true">☾</span> Oscuro</button>
-        </div>
-      </details>
+      <div class="theme-choice theme-switch-wrap">
+        <button class="theme-mode-switch" id="theme-mode-switch" type="button" role="switch" aria-checked="false" aria-label="Activar tema oscuro">
+          <span class="theme-current-icon" id="sidebar-theme-icon" aria-hidden="true">☀</span>
+          <span class="theme-switch-copy">Tema<small id="sidebar-theme-label">Claro</small></span>
+          <span class="theme-switch-track" aria-hidden="true"><i></i></span>
+        </button>
+      </div>
       <div class="sidebar-foot"><span>CraftLab v1.0.0</span><span aria-hidden="true">♡</span></div>
     </aside>
 
     <main>
       <header class="topbar">
-        <button class="menu-button" id="menu-button" aria-label="Abrir menú">☰</button>
+        <button type="button" class="menu-button" id="menu-button" aria-label="Abrir menú" aria-controls="sidebar" aria-expanded="false">☰</button>
         <div>
           <p class="eyebrow">TU HOGAR, EN CALMA</p>
           <h1>Mi Hipoteca</h1>
           <p>Panel de seguimiento · Hola, <span data-bind="name">Maker</span></p>
         </div>
         <div class="header-actions">
+          <button class="header-customize customize-summary" id="customize-summary" type="button" aria-controls="personalization-panel">Personalizar</button>
           <label class="date-picker">
             <span>Fecha de consulta</span>
             <input id="today-input" type="date" aria-label="Fecha de seguimiento">
@@ -76,29 +77,33 @@
 
         <div class="kpi-grid">
           <article class="card kpi">
-            <span class="icon" aria-hidden="true"><img src="assets/ui-icons/capital.png?v=2" alt=""></span><span>Capital pendiente</span>
+            <span class="icon" aria-hidden="true"><img src="assets/ui-icons/capital.png?v=8" alt=""></span><span>Capital pendiente</span>
             <strong data-bind="pendingMoney"></strong>
             <small class="capital-status"><span>de <span data-bind="principalMoney"></span></span><em><span data-bind="completion"></span>% completado</em></small>
           </article>
           <article class="card kpi">
-            <span class="icon tone-amber" aria-hidden="true"><img src="assets/ui-icons/cuota.png?v=2" alt=""></span><span>Próxima cuota</span>
+            <span class="icon tone-amber" aria-hidden="true"><img src="assets/ui-icons/cuota.png?v=8" alt=""></span><span>Próxima cuota</span>
             <strong data-bind="monthlyTotalMoney2"></strong><small><span data-bind="nextDateLong"></span> <b data-bind="paymentRateLabel">Fija</b></small>
           </article>
           <article class="card kpi">
-            <span class="icon tone-violet" aria-hidden="true"><img src="assets/ui-icons/intereses.png?v=2" alt=""></span><span>Tipo de interés</span>
+            <span class="icon tone-violet" aria-hidden="true"><img src="assets/ui-icons/intereses.png?v=8" alt=""></span><span>Tipo de interés</span>
             <strong><span data-bind="tin"></span>% <sup>TIN</sup></strong><small data-bind="rateDetail"></small>
           </article>
           <article class="card kpi">
-            <span class="icon tone-blue" aria-hidden="true"><img src="assets/ui-icons/plazo.png?v=2" alt=""></span><span>Plazo restante</span>
+            <span class="icon tone-blue" aria-hidden="true"><img src="assets/ui-icons/plazo.png?v=8" alt=""></span><span>Plazo restante</span>
             <strong class="compact" data-bind="remainingText"></strong><small>Finaliza en <span data-bind="endYear"></span></small>
           </article>
         </div>
 
         <div class="dashboard-grid">
-          <article class="card mortgage-summary">
+          <article class="card mortgage-summary" data-custom-card="mortgage-summary" data-card-label="Resumen de tu hipoteca">
+            <div class="summary-decoration theme-illustration" aria-hidden="true">
+              <img class="illustration-light" src="assets/ui-images/summary-decoration-light.png?v=1" alt="">
+              <img class="illustration-dark" src="assets/ui-images/summary-decoration-dark.png?v=1" alt="">
+            </div>
             <div class="card-title">
               <div class="summary-heading">
-                <span class="summary-heading-icon" aria-hidden="true"><img src="assets/ui-icons/resumen.png?v=2" alt=""></span>
+                <span class="summary-heading-icon" aria-hidden="true"><img src="assets/ui-icons/resumen.png?v=8" alt=""></span>
                 <div><p class="eyebrow">ESTADO ACTUAL</p><h3>Resumen de tu hipoteca</h3></div>
               </div>
               <button data-go="amortizacion">Ver plan completo →</button>
@@ -121,7 +126,7 @@
               <div class="summary-data">
                 <div class="summary-highlights">
                   <div class="summary-highlight paid">
-                    <span class="summary-metric-icon" aria-hidden="true"><img src="assets/ui-icons/euribor.png?v=2" alt=""></span>
+                    <span class="summary-metric-icon" aria-hidden="true"><img src="assets/ui-icons/euribor.png?v=8" alt=""></span>
                     <p>
                       <span>Total pagado</span>
                       <strong data-bind="paidTotalMoney"></strong>
@@ -130,7 +135,7 @@
                     </p>
                   </div>
                   <div class="summary-highlight pending">
-                    <span class="summary-metric-icon" aria-hidden="true"><img src="assets/ui-icons/pendiente.png?v=2" alt=""></span>
+                    <span class="summary-metric-icon" aria-hidden="true"><img src="assets/ui-icons/pendiente.png?v=8" alt=""></span>
                     <p>
                       <span>Total pendiente</span>
                       <strong data-bind="pendingTotalMoney"></strong>
@@ -140,24 +145,28 @@
                   </div>
                 </div>
                 <dl class="summary-list">
-                  <div><dt><span class="row-icon"><img src="assets/ui-icons/capital.png?v=2" alt=""></span>Precio del inmueble</dt><dd data-bind="principalMoney"></dd></div>
-                  <div><dt><span class="row-icon amber"><img src="assets/ui-icons/pendiente.png?v=2" alt=""></span>Capital pendiente</dt><dd data-bind="pendingMoney"></dd></div>
-                  <div><dt><span class="row-icon"><img src="assets/ui-icons/intereses.png?v=2" alt=""></span>Intereses pagados</dt><dd data-bind="interestPaidMoney"></dd></div>
-                  <div><dt><span class="row-icon amber"><img src="assets/ui-icons/plazo.png?v=2" alt=""></span>Intereses pendientes</dt><dd data-bind="futureInterestMoney"></dd></div>
-                  <div class="total"><dt><span class="row-icon"><img src="assets/ui-icons/contrato.png?v=2" alt=""></span>Total del préstamo</dt><dd data-bind="totalLoanMoney"></dd></div>
+                  <div><dt><span class="row-icon"><img src="assets/ui-icons/capital.png?v=8" alt=""></span>Precio del inmueble</dt><dd data-bind="principalMoney"></dd></div>
+                  <div><dt><span class="row-icon amber"><img src="assets/ui-icons/pendiente.png?v=8" alt=""></span>Capital pendiente</dt><dd data-bind="pendingMoney"></dd></div>
+                  <div><dt><span class="row-icon"><img src="assets/ui-icons/intereses.png?v=8" alt=""></span>Intereses pagados</dt><dd data-bind="interestPaidMoney"></dd></div>
+                  <div><dt><span class="row-icon amber"><img src="assets/ui-icons/plazo.png?v=8" alt=""></span>Intereses pendientes</dt><dd data-bind="futureInterestMoney"></dd></div>
+                  <div class="total"><dt><span class="row-icon"><img src="assets/ui-icons/contrato.png?v=8" alt=""></span>Total del préstamo</dt><dd data-bind="totalLoanMoney"></dd></div>
                 </dl>
               </div>
             </div>
-            <div class="encouragement">
-              <span>✓</span>
+            <div class="encouragement" data-custom-card="progress-message" data-card-label="¡Vas por buen camino!">
+              <span class="progress-check">✓</span>
               <p><strong>¡Vas por buen camino!</strong> Ya has pagado el <span data-bind="paidCostPercent"></span>% del coste total de tu hipoteca.</p>
               <div class="next-milestone"><i aria-hidden="true">◎</i><p><span>Próximo hito</span><strong><span data-bind="nextMilestoneMoney"></span> pagados</strong></p></div>
+              <div class="progress-art theme-illustration" aria-hidden="true">
+                <img class="illustration-light" src="assets/ui-images/progress-decoration-light.png?v=1" alt="">
+                <img class="illustration-dark" src="assets/ui-images/progress-decoration-dark.png?v=1" alt="">
+              </div>
             </div>
           </article>
 
           <div class="right-dashboard-stack">
             <div class="right-top-cards">
-            <article class="card next-payment">
+            <article class="card next-payment" data-custom-card="next-payment" data-card-label="Tu próxima cuota">
               <div class="card-title">
                 <div><p class="eyebrow">PRÓXIMO PAGO</p><h3>Tu próxima cuota</h3></div>
               </div>
@@ -174,28 +183,31 @@
                   <div class="payment-progress" aria-label="Progreso hasta la próxima cuota"><i id="next-payment-progress"></i></div>
                   <small>Quedan <span data-bind="daysToNext"></span> días</small>
                 </div>
-                <div class="coffee-art" aria-hidden="true"><i class="books"></i><i class="cup"></i><i class="sprig"></i><b>⌁</b></div>
+                <div class="coffee-art theme-illustration" aria-hidden="true">
+                  <img class="illustration-light" src="assets/ui-images/next-payment-light.png?v=1" alt="">
+                  <img class="illustration-dark" src="assets/ui-images/next-payment-dark.png?v=1" alt="">
+                </div>
               </div>
             </article>
-            <article class="card quick-actions">
+            <article class="card quick-actions" data-custom-card="quick-actions" data-card-label="Acciones rápidas">
               <div class="card-title"><h3>Acciones rápidas</h3></div>
               <div>
-                <button data-go="amortizacion"><span class="icon"><img src="assets/ui-icons/simulador.png?v=2" alt=""></span><span class="quick-action-copy"><strong>Simular</strong><small>Amortización</small></span></button>
-                <button data-go="gastos"><span class="icon tone-amber"><img src="assets/ui-icons/gastos.png?v=2" alt=""></span><span class="quick-action-copy"><strong>Consultar</strong><small>Gastos e impuestos</small></span></button>
-                <button data-go="documentos"><span class="icon tone-blue"><img src="assets/ui-icons/documentos.png?v=2" alt=""></span><span class="quick-action-copy"><strong>Abrir</strong><small>Mis documentos</small></span></button>
-                <button data-go="configuracion"><span class="icon tone-violet"><img src="assets/ui-icons/configuracion.png?v=2" alt=""></span><span class="quick-action-copy"><strong>Ajustar</strong><small>Configuración</small></span></button>
+                <button data-go="amortizacion"><span class="icon"><img src="assets/ui-icons/simulador.png?v=8" alt=""></span><span class="quick-action-copy"><strong>Simular</strong><small>Amortización</small></span></button>
+                <button data-go="gastos"><span class="icon tone-amber"><img src="assets/ui-icons/gastos.png?v=8" alt=""></span><span class="quick-action-copy"><strong>Consultar</strong><small>Gastos e impuestos</small></span></button>
+                <button data-go="documentos"><span class="icon tone-blue"><img src="assets/ui-icons/documentos.png?v=8" alt=""></span><span class="quick-action-copy"><strong>Abrir</strong><small>Mis documentos</small></span></button>
+                <button data-go="configuracion"><span class="icon tone-violet"><img src="assets/ui-icons/configuracion.png?v=8" alt=""></span><span class="quick-action-copy"><strong>Ajustar</strong><small>Configuración</small></span></button>
               </div>
             </article>
             </div>
 
-            <article class="card evolution">
+            <article class="card evolution" data-custom-card="balance-evolution" data-card-label="Evolución del capital pendiente">
               <div class="card-title">
                 <div><p class="eyebrow">PROYECCIÓN</p><h3>Evolución del capital pendiente</h3></div>
               </div>
               <div class="evolution-body">
                 <div class="chart-scroll"><canvas id="balance-chart" aria-label="Evolución del capital pendiente"></canvas></div>
                 <div class="recommendation">
-                  <span class="icon tone-amber"><img src="assets/ui-icons/amortizacion.png?v=2" alt=""></span><p>Si amortizas</p>
+                  <span class="icon tone-amber"><img src="assets/ui-icons/amortizacion.png?v=8" alt=""></span><p>Si amortizas</p>
                   <label><input class="extra-input" type="number" min="0" step="25" value="100"><span>€ / mes</span></label>
                   <p>podrías ahorrar</p><strong data-bind="savingMoney"></strong>
                   <span>y terminar <span data-bind="savingTime"></span> antes.</span>
@@ -206,8 +218,11 @@
           </div>
 
           <div class="side-stack tip-stack">
-            <article class="card tip-card">
-              <div class="tip-art" aria-hidden="true"><i></i><i></i><b>•••</b></div>
+            <article class="card tip-card" data-custom-card="daily-tip" data-card-label="Consejo del día">
+              <div class="tip-art theme-illustration" aria-hidden="true">
+                <img class="illustration-light" src="assets/ui-images/daily-tip-light.png?v=1" alt="">
+                <img class="illustration-dark" src="assets/ui-images/daily-tip-dark.png?v=1" alt="">
+              </div>
               <div><p class="eyebrow">CONSEJO DEL DÍA</p><h3>Pequeños gestos, gran ahorro</h3><p>Una amortización extra, aunque sea pequeña, reduce los intereses futuros desde el primer mes.</p></div>
             </article>
           </div>
@@ -270,7 +285,7 @@
               <div class="payment-plan-heading"><div><strong>Plan de pagos</strong><span>Cuota base: <span data-bind="monthlyMoney2"></span></span></div><span class="payment-count"><span data-bind="totalMonths"></span> cuotas</span></div>
               <div class="schedule-actions">
                 <label class="schedule-year-control" for="schedule-year"><span>Mostrar periodo del plan</span><select id="schedule-year" aria-label="Año del plan de pagos"></select></label>
-                <button class="print-button"><img class="pdf-icon-light" src="assets/ui-icons/pdf-red.svg?v=2" alt=""><img class="pdf-icon-dark" src="assets/ui-icons/pdf-red-dark.svg?v=1" alt="">Imprimir / PDF</button>
+                <button class="print-button"><img src="assets/ui-icons/pdf.png?v=8" alt="">Imprimir / PDF</button>
               </div>
             </div>
             <div class="table-wrap">
@@ -347,19 +362,19 @@
 
             <div class="simulator-fields simulator-base-fields">
               <label class="simulator-field">
-                <span><img src="assets/ui-icons/glyphs/vivienda.png?v=2" alt="">Precio del inmueble</span>
+                <span><img src="assets/ui-icons/glyphs/vivienda.png?v=8" alt="">Precio del inmueble</span>
                 <div class="simulator-input"><input name="price" type="number" min="10000" step="1000" required><b>€</b></div>
               </label>
               <label class="simulator-field">
-                <span><img src="assets/ui-icons/glyphs/capital.png?v=2" alt="">Capital financiado</span>
+                <span><img src="assets/ui-icons/glyphs/capital.png?v=8" alt="">Capital financiado</span>
                 <div class="simulator-input"><input name="principal" type="number" min="1000" step="1000" required><b>€</b></div>
               </label>
               <label class="simulator-field">
-                <span><img src="assets/ui-icons/glyphs/calendario.png?v=5" alt="">Fecha de inicio</span>
+                <span><img src="assets/ui-icons/glyphs/calendario.png?v=8" alt="">Fecha de inicio</span>
                 <div class="simulator-input"><input name="startDate" type="date" required></div>
               </label>
               <label class="simulator-field">
-                <span><img src="assets/ui-icons/glyphs/plazo.png?v=2" alt="">Plazo total</span>
+                <span><img src="assets/ui-icons/glyphs/plazo.png?v=8" alt="">Plazo total</span>
                 <div class="simulator-input"><input name="years" type="number" min="1" max="40" required><b>años</b></div>
               </label>
             </div>
@@ -368,11 +383,11 @@
               <h4 id="fixed-phase-title">Tramo fijo</h4>
               <div class="simulator-fields">
                 <label class="simulator-field">
-                  <span><img src="assets/ui-icons/glyphs/intereses.png?v=2" alt="">TIN fijo</span>
+                  <span><img src="assets/ui-icons/glyphs/intereses.png?v=8" alt="">TIN fijo</span>
                   <div class="simulator-input"><input name="fixedTin" type="number" min="0" max="20" step="0.01"><b>%</b></div>
                 </label>
                 <label class="simulator-field mixed-only-field">
-                  <span><img src="assets/ui-icons/glyphs/plazo.png?v=2" alt="">Plazo fijo</span>
+                  <span><img src="assets/ui-icons/glyphs/plazo.png?v=8" alt="">Plazo fijo</span>
                   <div class="simulator-input"><input name="fixedYears" type="number" min="1" max="39" step="1"><b>años</b></div>
                 </label>
               </div>
@@ -382,15 +397,15 @@
               <h4 id="variable-phase-title">Tramo variable</h4>
               <div class="simulator-fields variable-fields">
                 <label class="simulator-field">
-                  <span><img src="assets/ui-icons/glyphs/plazo.png?v=2" alt="">Plazo variable</span>
+                  <span><img src="assets/ui-icons/glyphs/plazo.png?v=8" alt="">Plazo variable</span>
                   <div class="simulator-input simulator-readonly"><input name="variableYears" type="number" readonly><b>años</b></div>
                 </label>
                 <label class="simulator-field">
-                  <span><img src="assets/ui-icons/glyphs/intereses.png?v=2" alt="">Diferencial</span>
+                  <span><img src="assets/ui-icons/glyphs/intereses.png?v=8" alt="">Diferencial</span>
                   <div class="simulator-input"><input name="spread" type="number" min="-5" max="10" step="0.01"><b>%</b></div>
                 </label>
                 <label class="simulator-field review-field">
-                  <span><img src="assets/ui-icons/glyphs/calendario.png?v=5" alt="">Revisión</span>
+                  <span><img src="assets/ui-icons/glyphs/calendario.png?v=8" alt="">Revisión</span>
                   <div class="simulator-input simulator-select"><select name="reviewMonths"><option value="12">Anual</option><option value="6">Semestral</option></select></div>
                 </label>
               </div>
@@ -398,15 +413,15 @@
 
             <div class="simulator-fields simulator-support-fields">
               <label class="simulator-field">
-                <span><img src="assets/ui-icons/glyphs/seguro.png?v=2" alt="">Seguro de hogar</span>
+                <span><img src="assets/ui-icons/glyphs/seguro.png?v=8" alt="">Seguro de hogar</span>
                 <div class="simulator-input"><input name="homeInsurance" type="number" min="0" step="1" required><b>€/mes</b></div>
               </label>
               <label class="simulator-field">
-                <span><img src="assets/ui-icons/glyphs/seguro.png?v=2" alt="">Seguro de vida</span>
+                <span><img src="assets/ui-icons/glyphs/seguro.png?v=8" alt="">Seguro de vida</span>
                 <div class="simulator-input"><input name="lifeInsurance" type="number" min="0" step="1" required><b>€/mes</b></div>
               </label>
               <label class="simulator-field region-field">
-                <span><img src="assets/ui-icons/glyphs/ubicacion.png?v=5" alt="">Comunidad autónoma</span>
+                <span><img src="assets/ui-icons/glyphs/ubicacion.png?v=8" alt="">Comunidad autónoma</span>
                 <div class="simulator-input simulator-select"><select name="region" required></select></div>
               </label>
             </div>
@@ -415,7 +430,7 @@
               <div class="euribor-main"><span>Euríbor 12 meses</span><strong id="euribor-value">2,798 %</strong></div>
               <div class="euribor-source"><span>Referencia: <b id="euribor-reference">junio 2026</b></span><span>Fuente: Banco de España</span></div>
               <span class="euribor-status" id="euribor-status">Actualizado</span>
-              <button type="button" id="euribor-refresh" aria-label="Actualizar euríbor"><img src="assets/ui-icons/glyphs/actualizar.png?v=2" alt=""></button>
+              <button type="button" id="euribor-refresh" aria-label="Actualizar euríbor"><img src="assets/ui-icons/glyphs/actualizar.png?v=8" alt=""></button>
             </aside>
 
             <div class="simulator-financing">
@@ -440,10 +455,10 @@
             </div>
 
             <div class="simulator-preview-kpis">
-              <div><span><img src="assets/ui-icons/glyphs/cuota.png?v=2" alt=""><i data-sim-bind="kpiOneLabel">Cuota durante tramo fijo</i></span><strong data-sim-bind="kpiOneValue"></strong><small data-sim-bind="kpiOneDetail"></small></div>
-              <div><span><img src="assets/ui-icons/glyphs/evolucion.png?v=2" alt=""><i data-sim-bind="kpiTwoLabel">Cuota estimada variable</i></span><strong data-sim-bind="kpiTwoValue"></strong><small data-sim-bind="kpiTwoDetail"></small></div>
-              <div><span><img src="assets/ui-icons/glyphs/intereses.png?v=2" alt=""><i data-sim-bind="kpiThreeLabel">TIN variable aplicado</i></span><strong data-sim-bind="kpiThreeValue"></strong><small data-sim-bind="kpiThreeDetail"></small></div>
-              <div><span><img src="assets/ui-icons/glyphs/calendario.png?v=5" alt=""><i>Finaliza en</i></span><strong data-sim-bind="endYear"></strong><small data-sim-bind="termText"></small></div>
+              <div><span><img src="assets/ui-icons/glyphs/cuota.png?v=8" alt=""><i data-sim-bind="kpiOneLabel">Cuota durante tramo fijo</i></span><strong data-sim-bind="kpiOneValue"></strong><small data-sim-bind="kpiOneDetail"></small></div>
+              <div><span><img src="assets/ui-icons/glyphs/evolucion.png?v=8" alt=""><i data-sim-bind="kpiTwoLabel">Cuota estimada variable</i></span><strong data-sim-bind="kpiTwoValue"></strong><small data-sim-bind="kpiTwoDetail"></small></div>
+              <div><span><img src="assets/ui-icons/glyphs/intereses.png?v=8" alt=""><i data-sim-bind="kpiThreeLabel">TIN variable aplicado</i></span><strong data-sim-bind="kpiThreeValue"></strong><small data-sim-bind="kpiThreeDetail"></small></div>
+              <div><span><img src="assets/ui-icons/glyphs/calendario.png?v=8" alt=""><i>Finaliza en</i></span><strong data-sim-bind="endYear"></strong><small data-sim-bind="termText"></small></div>
             </div>
 
             <div class="simulator-chart-panel">
@@ -458,7 +473,7 @@
             </div>
 
             <div class="simulator-preview-note" id="simulator-preview-note" aria-live="polite">
-              <img src="assets/ui-icons/glyphs/info.png?v=2" alt=""><span>Estimación realizada con el último euríbor oficial disponible.</span>
+              <img src="assets/ui-icons/glyphs/info.png?v=8" alt=""><span>Estimación realizada con el último euríbor oficial disponible.</span>
             </div>
           </article>
         </form>
@@ -467,10 +482,10 @@
       <section class="page view" id="configuracion">
         <div class="section-heading"><div><p class="eyebrow">TU ESPACIO</p><h2>Configuración</h2><p>Edita tus datos y gestiona el resumen de tu hipoteca.</p></div></div>
         <div class="settings-grid">
-          <article class="card setting-card"><span class="icon"><img src="assets/ui-icons/vivienda.png?v=2" alt=""></span><div><h3>Datos del préstamo</h3><p>Precio, financiación, plazo, interés, seguros y fecha de inicio.</p></div><button class="open-editor">Editar datos</button></article>
-          <article class="card setting-card"><span class="icon tone-blue"><img src="assets/ui-icons/copiar.png?v=2" alt=""></span><div><h3>Copiar resumen</h3><p>Lleva las cifras principales al portapapeles.</p></div><button id="copy-button">Copiar</button></article>
-          <article class="card setting-card"><span class="icon tone-amber"><img src="assets/ui-icons/exportar.png?v=2" alt=""></span><div><h3>Exportar a PDF</h3><p>Abre la vista de impresión para guardar una copia.</p></div><button class="print-button">Exportar</button></article>
-          <article class="card setting-card danger"><span class="icon tone-violet"><img src="assets/ui-icons/actualizar.png?v=2" alt=""></span><div><h3>Restaurar ejemplo</h3><p>Vuelve a los valores iniciales de la aplicación.</p></div><button id="reset-button">Reiniciar</button></article>
+          <article class="card setting-card"><span class="icon"><img src="assets/ui-icons/vivienda.png?v=8" alt=""></span><div><h3>Datos del préstamo</h3><p>Precio, financiación, plazo, interés, seguros y fecha de inicio.</p></div><button class="open-editor">Editar datos</button></article>
+          <article class="card setting-card"><span class="icon tone-blue"><img src="assets/ui-icons/copiar.png?v=8" alt=""></span><div><h3>Copiar resumen</h3><p>Lleva las cifras principales al portapapeles.</p></div><button id="copy-button">Copiar</button></article>
+          <article class="card setting-card"><span class="icon tone-amber"><img src="assets/ui-icons/exportar.png?v=8" alt=""></span><div><h3>Exportar a PDF</h3><p>Abre la vista de impresión para guardar una copia.</p></div><button class="print-button">Exportar</button></article>
+          <article class="card setting-card danger"><span class="icon tone-violet"><img src="assets/ui-icons/actualizar.png?v=8" alt=""></span><div><h3>Restaurar ejemplo</h3><p>Vuelve a los valores iniciales de la aplicación.</p></div><button id="reset-button">Reiniciar</button></article>
         </div>
       </section>
 
@@ -509,6 +524,58 @@
       <div class="modal-actions"><button type="button" class="close-modal">Cancelar</button><button type="submit">Guardar cambios</button></div>
     </form>
   </div>
+
+  <button class="personalization-backdrop" id="personalization-backdrop" type="button" aria-label="Cerrar personalización" hidden></button>
+  <aside class="personalization-panel" id="personalization-panel" aria-labelledby="personalization-title" aria-hidden="true" hidden>
+    <header class="personalization-header">
+      <div><p class="eyebrow">ASPECTO DEL RESUMEN</p><h2 id="personalization-title">Modo personalización</h2><span>Selecciona una tarjeta para editar su fondo.</span></div>
+      <button type="button" id="personalization-close" aria-label="Cerrar personalización">×</button>
+    </header>
+
+    <section class="personalization-section personalization-profile-section" aria-labelledby="personalization-profile-title">
+      <div class="personalization-section-title"><h3 id="personalization-profile-title">Perfil</h3><span>Guarda combinaciones diferentes</span></div>
+      <div class="personalization-profile-row">
+        <select id="personalization-profile" aria-label="Perfil de personalización"></select>
+        <button type="button" id="personalization-new-profile">Nuevo</button>
+      </div>
+      <div class="personalization-profile-tools">
+        <button type="button" id="personalization-rename-profile">Renombrar</button>
+        <button type="button" id="personalization-delete-profile">Eliminar</button>
+      </div>
+    </section>
+
+    <section class="personalization-section" aria-labelledby="personalization-card-title">
+      <div class="personalization-section-title"><h3 id="personalization-card-title">Tarjeta seleccionada</h3><span id="personalization-card-name">Resumen de tu hipoteca</span></div>
+      <div class="personalization-theme-tabs" role="group" aria-label="Tema que se está editando">
+        <button type="button" data-personalization-theme="light" class="active">Claro</button>
+        <button type="button" data-personalization-theme="dark">Oscuro</button>
+      </div>
+    </section>
+
+    <section class="personalization-section personalization-image-section" aria-labelledby="personalization-image-title">
+      <div class="personalization-section-title"><h3 id="personalization-image-title">Imagen de fondo</h3><span>PNG, JPG o WebP · máximo 8 MB</span></div>
+      <div class="personalization-image-actions">
+        <label for="personalization-image"><span id="personalization-image-action-label">Elegir imagen</span><input id="personalization-image" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        <button type="button" id="personalization-remove-image">Quitar</button>
+      </div>
+      <p class="personalization-file-name" id="personalization-file-name">Sin imagen personalizada</p>
+    </section>
+
+    <section class="personalization-section personalization-controls" aria-label="Ajustes de la imagen">
+      <label><span>Encaje</span><select id="personalization-fit"><option value="fit">Ajustar</option><option value="overlay">Superponer</option></select></label>
+      <label><span>Posición horizontal <output id="personalization-x-output">0%</output></span><input id="personalization-x" type="range" min="0" max="100" value="0"></label>
+      <label><span>Posición vertical <output id="personalization-y-output">0%</output></span><input id="personalization-y" type="range" min="0" max="100" value="0"></label>
+      <label id="personalization-scale-row"><span>Tamaño <output id="personalization-scale-output">0%</output></span><input id="personalization-scale" type="range" min="0" max="100" value="0"></label>
+      <label><span>Opacidad <output id="personalization-opacity-output">0%</output></span><input id="personalization-opacity" type="range" min="0" max="100" value="0"></label>
+      <label class="personalization-checkbox"><input id="personalization-mirror" type="checkbox"><span>Aplicar efecto espejo</span></label>
+    </section>
+
+    <footer class="personalization-footer">
+      <button type="button" class="personalization-reset" id="personalization-reset-card">Restablecer tarjeta</button>
+      <button type="button" class="personalization-reset personalization-reset-all" id="personalization-reset-all">Restablecer todo</button>
+      <div><button type="button" id="personalization-cancel">Cancelar</button><button type="button" class="personalization-save" id="personalization-save">Guardar perfil</button></div>
+    </footer>
+  </aside>
 
   <div class="toast" id="toast" role="status" hidden></div>
 </body>

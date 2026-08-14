@@ -678,29 +678,24 @@
     document.body.dataset.section = id;
     closeMenu();
     if (!isBootstrapping && location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
-    window.scrollTo(0, 0);
     window.requestAnimationFrame(function () {
       if (id === "amortizacion") drawBalanceChart(calculate(), "amortization-balance-chart", 241.5);
       if (id === "resumen") drawBalanceChart(calculate(), "balance-chart");
       if (id === "simulador") renderSimulatorPreview();
       syncAmortizationLayout();
       positionNextPayment();
-      window.scrollTo(0, 0);
     });
-    window.setTimeout(function () { window.scrollTo(0, 0); }, 0);
   }
 
   function setTheme(theme) {
     state.theme = theme;
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("mi-hipoteca-theme", theme);
-    document.querySelectorAll("[data-theme-choice]").forEach(function (button) {
-      var active = button.dataset.themeChoice === theme;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
     document.getElementById("sidebar-theme-icon").textContent = theme === "dark" ? "☾" : "☀";
     document.getElementById("sidebar-theme-label").textContent = theme === "dark" ? "Oscuro" : "Claro";
+    var switchButton = document.getElementById("theme-mode-switch");
+    switchButton.setAttribute("aria-checked", String(theme === "dark"));
+    switchButton.setAttribute("aria-label", theme === "dark" ? "Activar tema claro" : "Activar tema oscuro");
     render();
   }
 
@@ -720,11 +715,19 @@
   function openMenu() {
     document.getElementById("sidebar").classList.add("open");
     document.getElementById("menu-backdrop").hidden = false;
+    document.getElementById("menu-button").setAttribute("aria-expanded", "true");
+    document.getElementById("menu-button").setAttribute("aria-label", "Cerrar menú");
   }
 
   function closeMenu() {
     document.getElementById("sidebar").classList.remove("open");
     document.getElementById("menu-backdrop").hidden = true;
+    document.getElementById("menu-button").setAttribute("aria-expanded", "false");
+    document.getElementById("menu-button").setAttribute("aria-label", "Abrir menú");
+  }
+
+  function toggleMenu() {
+    document.getElementById("sidebar").classList.contains("open") ? closeMenu() : openMenu();
   }
 
   function showToast(message) {
@@ -744,11 +747,6 @@
     }
     if (event.target.closest(".close-modal")) closeEditor();
     if (event.target.closest(".print-button")) window.print();
-    var themeChoice = event.target.closest("[data-theme-choice]");
-    if (themeChoice) {
-      setTheme(themeChoice.dataset.themeChoice);
-      document.querySelector(".theme-choice").removeAttribute("open");
-    }
     var regionButton = event.target.closest("[data-region]");
     if (regionButton) {
       state.loan.region = regionButton.dataset.region;
@@ -814,8 +812,16 @@
   document.getElementById("loan-modal").addEventListener("mousedown", function (event) {
     if (event.target === event.currentTarget) closeEditor();
   });
-  document.getElementById("menu-button").addEventListener("click", openMenu);
+  document.getElementById("menu-button").addEventListener("click", function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+    toggleMenu();
+  });
   document.getElementById("menu-backdrop").addEventListener("click", closeMenu);
+  document.getElementById("theme-mode-switch").addEventListener("click", function (event) {
+    event.preventDefault();
+    setTheme(state.theme === "dark" ? "light" : "dark");
+  });
   document.getElementById("today-input").addEventListener("change", function (event) {
     if (!event.target.value) return;
     state.today = event.target.value;
@@ -844,13 +850,6 @@
   });
   window.addEventListener("hashchange", function () { navigate(location.hash.slice(1)); });
   window.addEventListener("resize", function () { window.clearTimeout(render.resizeTimer); render.resizeTimer = window.setTimeout(render, 100); });
-  window.addEventListener("load", function () {
-    window.setTimeout(function () {
-      var activePage = document.querySelector(".active-page");
-      if (activePage) history.replaceState(null, "", "#" + activePage.id);
-      window.scrollTo(0, 0);
-    }, 0);
-  });
   document.addEventListener("keydown", function (event) { if (event.key === "Escape") { closeEditor(); closeMenu(); } });
 
   initializeSimulator();
